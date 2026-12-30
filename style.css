@@ -1,0 +1,20 @@
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#24163f;color:#fff6ee;font:500 1.2rem/1.5 'Cormorant Garamond',serif;text-align:center}
+#world{position:fixed;inset:0;width:100%;height:100%}
+section{position:fixed;inset:0;overflow-y:auto;padding:70px 18px 50px;display:flex;flex-direction:column;align-items:center;gap:18px;opacity:0;visibility:hidden;transition:opacity 1.4s,visibility 1.4s;text-shadow:0 2px 12px #1a0d2e}
+section.on{opacity:1;visibility:visible}section>:first-child{margin-top:auto}section>:last-child{margin-bottom:auto}section>*{flex-shrink:0}
+h1,h2{font-weight:500;margin:0;max-width:20em;line-height:1.25}p{max-width:34em;margin:0}.q{font-style:italic;font-size:1.4rem}
+button{font:inherit;color:#3a1230;background:linear-gradient(120deg,#ffd9a0,#ff9fbd);border:0;border-radius:40px;padding:10px 24px;cursor:pointer;box-shadow:0 0 24px #ff8fb980}[hidden]{display:none!important}
+#music,#skip{position:fixed;top:calc(10px + env(safe-area-inset-top));z-index:5;font-size:1rem;padding:5px 14px}#music{right:10px}#skip{left:10px}
+#load{position:fixed;inset:0;z-index:9;background:#24163f;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px}
+#frame{position:relative;width:min(86vw,52vh);aspect-ratio:3/4}#frame>*{position:absolute;inset:0;width:100%;height:100%;border-radius:200px 200px 16px 16px}#real{object-fit:cover;opacity:0;transition:opacity 2.5s;box-shadow:0 0 50px #ffb6d0}
+.stage{width:min(60vw,260px);aspect-ratio:1;perspective:900px;margin:30px 0;touch-action:none;cursor:grab;--c:#ffd27a;--s:min(60vw,260px)}.rose{--c:#ff8fb1}
+.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.cube img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 25%;border:5px solid var(--c);box-shadow:0 0 30px var(--c);pointer-events:none;backface-visibility:hidden}
+.heart{font-size:6rem;color:#ff5c8a;text-shadow:0 0 40px #ff5c8a;animation:beat 1.6s infinite}@keyframes beat{15%{transform:scale(1.15)}}
+#count{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 26px;font-variant-numeric:tabular-nums}#count b{display:block;font-size:2.6rem;color:#ffd9a0;text-shadow:0 0 18px #ffb45c}
+#line{list-style:none;padding:0;border-left:2px solid #ff9fbd;text-align:left}#line li{padding:0 0 22px 16px}#line img{display:block;width:180px;border-radius:12px}
+#env{width:220px;height:140px;background:linear-gradient(35deg,#f6dcc0 50%,#fff0dc 50%);border-radius:8px;color:#a8123a;font-size:3.4rem;line-height:140px;text-shadow:none;box-shadow:0 0 50px #ffd9a080;transition:.9s}#env.go{transform:rotateX(90deg);height:0;opacity:0}
+#letter{background:#fff5e6;color:#40202c;text-shadow:none;text-align:left;white-space:pre-wrap;padding:26px 20px;border-radius:8px;max-width:36em;transform-origin:top;animation:unfold 1.4s}@keyframes unfold{from{transform:perspective(800px) rotateX(-90deg)}}
+#wish>*{opacity:0;transition:opacity 1.5s;margin:14px auto}#wish>.on{opacity:1}
+.q,.heart+h2{text-wrap:balance}#letter:after{content:'Made with every beat of my heart, exclusively for you.';display:block;margin-top:20px;font-family:'Dancing Script',cursive}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.2s!important}}
