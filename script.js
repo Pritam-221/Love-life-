@@ -58,12 +58,12 @@ const layer=()=>{const e=document.createElement('canvas');e.width=W;e.height=H;r
 q.font='900 23px sans-serif';q.textBaseline='top';q.fillStyle='#000';
 for(let y=0,n=0;y<H;y+=23){for(let px=-R()*40;px<W;){const t=LOVE[n++*7%LOVE.length],w=q.measureText(t).width+5;q.fillText(t,px,y);P.push({x:px,y,w,d:R(),a:R()*6.28});px+=w}}
 const k=Math.max(W/img.naturalWidth,H/img.naturalHeight),iw=img.naturalWidth*k,ih=img.naturalHeight*k,pic=()=>q.drawImage(img,(W-iw)/2,(H-ih)/2,iw,ih);
-q.globalCompositeOperation='source-in';pic();q.globalCompositeOperation='lighter';q.globalAlpha=.3;q.drawImage(m,0,0);q.globalCompositeOperation='destination-over';q.globalAlpha=.3;pic();
+q.globalCompositeOperation='source-in';pic();q.globalCompositeOperation='source-atop';q.fillStyle='rgba(255,240,230,.18)';q.fillRect(0,0,W,H);q.globalCompositeOperation='destination-over';q.globalAlpha=.92;pic();q.globalCompositeOperation='source-over';q.globalAlpha=1;const V=q.createRadialGradient(W*.45,H*.36,W*.25,W*.45,H*.36,W*.75);V.addColorStop(0,'rgba(16,6,28,0)');V.addColorStop(1,'rgba(16,6,28,.4)');q.fillStyle=V;q.fillRect(0,0,W,H);
 const ease=v=>1-Math.pow(1-Math.max(0,Math.min(1,v)),4),t0=performance.now();cancelAnimationFrame(raf);
 (function f(now){const t=(now-t0)/1000+(calm?7:0);x.globalAlpha=1;x.fillStyle='#10061c';x.fillRect(0,0,W,H);x.save();x.translate(W/2,H/2);
 if(t<3.2){const i=Math.floor(t/.4),u=t/.4-i,z=2.2-1.2*ease(u*2.5);x.scale(z,z);x.rotate((i%2?1:-1)*(1-ease(u*2))*.2);x.textAlign='center';x.textBaseline='middle';x.font='900 210px sans-serif';
 x.fillStyle=['#ff6f9f','#ffd27a','#fff','#b79bff'][i%4];x.fillText(LOVE[i],0,0,W*.8/z)}
-else{const z=t<7?1.5-.5*ease((t-3.2)/3):1+.35*ease((t-7)/4);x.scale(z,z);x.translate(-W/2,-H/2);
+else{const z=t<7?1.5-.5*ease((t-3.2)/3):1+.08*ease((t-7)/4);x.scale(z,z);x.translate(-W/2,-H/2);
 for(const p of P){const e=ease((t-3.2-p.d*1.6)/1.8);if(!e)continue;const r=(1-e)*900,s=1+(1-e)*5;x.globalAlpha=e;x.drawImage(m,Math.max(0,p.x),p.y,p.w,23,p.x+Math.cos(p.a+e*3)*r,p.y+Math.sin(p.a+e*3)*r,p.w*s,23*s)}}
 x.restore();
 if(t>10.6){x.globalAlpha=Math.max(0,1-Math.abs(t-11)/.4);x.fillStyle='#fff';x.fillRect(0,0,W,H)}

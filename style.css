@@ -38,5 +38,5 @@ button{font-size:1.1rem;color:#fff6ee;background:#ffffff1c;border:1px solid #fff
 /* original boxes */
 .stage{--s:min(60vw,260px);--c:#ffd27a;width:var(--s);aspect-ratio:1;perspective:900px;margin:30px 0;touch-action:none;cursor:grab}.stage.rose{--c:#ff8fb1}
 .cube{position:relative;width:100%;height:100%;transform-style:preserve-3d}
-.cube img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 25%;border:5px solid var(--c);box-shadow:0 0 30px var(--c);pointer-events:none;backface-visibility:hidden}
+.cube img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;border:5px solid var(--c);box-shadow:0 0 30px var(--c);pointer-events:none;backface-visibility:hidden}
 #fly{transition:opacity 1.5s}
